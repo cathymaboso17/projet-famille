@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de renseignements — Enfant</title>
+<style>
+:root{--bg:#f1f3f0;--paper:#fff;--ink:#252b27;--muted:#69736c;--line:#e1e7e2;--green:#526b5c;--soft:#f5f7f5}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 14px;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif}
+.page{max-width:820px;margin:auto;background:var(--paper);padding:clamp(24px,5vw,54px);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 42px rgba(35,48,39,.07)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:8px 0 15px}
+h1{font-size:35px;font-weight:normal;margin:0 0 10px}
+.intro{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 23px}
+.note{background:var(--soft);border-left:3px solid var(--green);padding:12px 15px;margin-bottom:26px;color:#59645c;font-size:14px;line-height:1.55}
+section{margin-top:28px}
+h2{font-size:19px;font-weight:normal;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h2 span{font:11px Arial,sans-serif;color:var(--green);letter-spacing:.1em;margin-right:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.wide{grid-column:1/-1}
+label{display:block;font-size:15px;margin:12px 0 6px;color:#414b44}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce3dd;border-radius:5px;background:#fff;color:var(--ink);font:15px "Times New Roman",Times,serif}
+input:focus,select:focus,textarea:focus{outline:2px solid #dce8df;border-color:var(--green)}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+.hint{font-size:13px;color:var(--muted);line-height:1.45}
+.guardian{background:var(--soft);border:1px solid var(--line);padding:15px;border-radius:5px;margin-top:24px}
+.guardian p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#59645c}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.checkrow input{width:auto;margin-top:4px}
+.checkrow label{margin:0;font-size:14px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+button{border:0;border-radius:5px;padding:12px 16px;font:14px Arial,sans-serif;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:#eef2ee;color:#354139;border:1px solid var(--line)}
+.hint[role="status"]{margin-top:14px;min-height:1.4em;color:var(--green);line-height:1.5}.actions button:disabled{opacity:.65;cursor:wait}
+.foot{text-align:center;margin-top:27px;color:#879188;font:10px Arial,sans-serif;letter-spacing:.13em}
+@media(max-width:580px){body{padding:12px 8px}.page{padding:23px 17px}h1{font-size:30px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.actions{flex-direction:column}button{width:100%}}
+@media print{body{padding:0;background:white}.page{border:0;box-shadow:none;max-width:none}.actions,.note{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="eyebrow">Fiche de renseignements · Enfant</div>
+<h1>Ma petite histoire</h1>
+<p class="intro">Cette fiche permet de garder quelques informations sur les plus jeunes membres de la famille. Elle peut être remplie par l'enfant avec l'aide d'un parent ou d'un tuteur.</p>
+<div class="note">Les informations sont recueillies pour un projet de mémoire familiale. Un parent ou tuteur doit accompagner le remplissage et donner son accord avant que la fiche soit enregistrée ou partagée. Les champs facultatifs peuvent rester vides.</div>
+
+<form id="childForm">
+<section>
+<h2><span>01</span> Qui suis-je ?</h2>
+<div class="grid">
+<div><label for="nom">Nom</label><input id="nom" name="Nom" required></div>
+<div><label for="postnom">Post-nom</label><input id="postnom" name="Post-nom"></div>
+<div><label for="prenom">Prénom</label><input id="prenom" name="Prénom" required></div>
+<div><label for="dateNaissance">Date de naissance</label><input id="dateNaissance" name="Date de naissance" type="date"></div>
+<div class="wide"><label for="lieuNaissance">Lieu de naissance</label><input id="lieuNaissance" name="Lieu de naissance" placeholder="Ville ou commune"></div>
+</div>
+</section>
+
+<section>
+<h2><span>02</span> Mes origines</h2>
+<div class="grid">
+<div><label for="province">Province d'origine de la famille</label><input id="province" name="Province d'origine"></div>
+<div><label for="territoire">Territoire</label><input id="territoire" name="Territoire"></div>
+<div><label for="secteur">Secteur</label><input id="secteur" name="Secteur"></div>
+<div><label for="chefferie">Chefferie (si applicable)</label><input id="chefferie" name="Chefferie"></div>
+<div class="wide"><label for="village">Village d'origine</label><input id="village" name="Village d'origine"></div>
+</div>
+</section>
+
+<section>
+<h2><span>03</span> Ma famille</h2>
+<div class="grid">
+<div><label for="pere">Nom complet du père</label><input id="pere" name="Nom complet du père"></div>
+<div><label for="mere">Nom complet de la mère</label><input id="mere" name="Nom complet de la mère"></div>
+<div><label for="lien">Lien de parenté avec la personne qui aide à remplir la fiche</label><input id="lien" name="Lien de parenté" placeholder="Ex. : maman, papa, tante…"></div>
+<div><label for="rang">Ma place parmi les enfants</label><input id="rang" name="Rang dans la fratrie" placeholder="Ex. : 2e enfant"></div>
+<div><label for="fratrie">Nombre total d'enfants dans la fratrie</label><input id="fratrie" name="Nombre d'enfants dans la fratrie" type="number" min="0"></div>
+<div><label for="freresSoeurs">Prénoms des frères et sœurs (facultatif)</label><textarea id="freresSoeurs" name="Frères et sœurs"></textarea></div>
+</div>
+</section>
+
+<section>
+<h2><span>04</span> Mes activités</h2>
+<div class="grid">
+<div><label for="ecole">École (facultatif)</label><input id="ecole" name="École"></div>
+<div><label for="classe">Classe / niveau (facultatif)</label><input id="classe" name="Classe ou niveau"></div>
+<div class="wide"><label for="loisirs">Ce que j'aime faire</label><textarea id="loisirs" name="Loisirs et centres d'intérêt" placeholder="Jeux, sports, musique, lecture, dessin…"></textarea></div>
+</div>
+</section>
+
+<section>
+<h2><span>05</span> Quelques mots sur moi</h2>
+<label for="bio">Petite biographie ou souvenirs</label>
+<textarea id="bio" name="Biographie" placeholder="Un parent peut aider l'enfant à raconter ce qu'il aime, un souvenir, un rêve ou un moment important."></textarea>
+</section>
+
+<div class="guardian">
+<p><strong>Accord du parent ou du tuteur</strong><br>Je confirme avoir accompagné le remplissage de cette fiche et autoriser l'utilisation des informations communiquées dans le cadre du projet de mémoire familiale.</p>
+<div class="grid">
+<div><label for="nomGuardian">Nom du parent / tuteur</label><input id="nomGuardian" name="Nom du parent ou tuteur" required></div>
+<div><label for="lienGuardian">Lien avec l'enfant</label><input id="lienGuardian" name="Lien du parent ou tuteur avec l'enfant" required</div>
+</div>
+<div class="checkrow"><input id="accord" type="checkbox" required><label for="accord">Je donne mon accord pour l'enregistrement de cette fiche dans le cadre du projet indiqué.</label></div>
+</div>
+
+<div class="actions">
+<button class="primary" type="button" id="sendChild">Envoyer la fiche</button>
+<button class="secondary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+<button class="secondary" type="reset">Effacer la fiche</button>
+</div>
+<p id="childStatus" class="hint" role="status" aria-live="polite">Après configuration, les réponses seront envoyées dans la base de données du projet.</p>
+</form>
+<div class="foot">DOCUMENT PERSONNEL · MÉMOIRE FAMILIALE</div>
+</main>
+
+<script>
+/* CONFIGURATION : remplace ces deux valeurs par celles de TON projet Supabase. */
+const SUPABASE_URL = "COLLE_ICI_URL_SUPABASE";
+const SUPABASE_ANON_KEY = "COLLE_ICI_CLE_ANON_OU_PUBLISHABLE";
+
+async function envoyerFiche(form, typeFormulaire, consentementId, boutonId, statusId, extraRequired = []) {
+  const consent = document.getElementById(consentementId);
+  const status = document.getElementById(statusId);
+  const button = document.getElementById(boutonId);
+
+  if (!form.reportValidity()) return;
+  if (!consent.checked) {
+    status.textContent = "L'accord requis doit être confirmé avant l'envoi.";
+    consent.focus();
+    return;
+  }
+  for (const id of extraRequired) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.setAttribute("required", "required");
+      el.reportValidity();
+      status.textContent = "Merci de compléter les informations du parent ou tuteur.";
+      el.focus();
+      return;
+    }
+  }
+  if (SUPABASE_URL.startsWith("COLLE_") || SUPABASE_ANON_KEY.startsWith("COLLE_")) {
+    status.textContent = "Connexion non configurée : la fiche n'a pas été envoyée.";
+    return;
+  }
+
+  const data = {};
+  form.querySelectorAll("input:not([type=checkbox]), select, textarea").forEach(el => {
+    data[el.name || el.id] = el.value.trim();
+  });
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours…";
+  status.textContent = "Envoi de la fiche…";
+  try {
+    const response = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/family_submissions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ form_type: typeFormulaire, data, consent_given: true })
+    });
+    if (!response.ok) throw new Error("Erreur serveur " + response.status + " : " + await response.text());
+    status.textContent = "Merci ! La fiche a bien été envoyée et enregistrée.";
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Échec de l'envoi. Vérifie la connexion et la configuration, puis réessaie.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Envoyer la fiche";
+  }
+}
+</script>
+<script>document.getElementById("sendChild").addEventListener("click", () => envoyerFiche(document.getElementById("childForm"), "enfant", "accord", "sendChild", "childStatus", ["nomGuardian", "lienGuardian"]));</script>
+
+</body>
+</html>
