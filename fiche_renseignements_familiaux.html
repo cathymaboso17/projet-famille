@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de renseignements familiaux</title>
+<style>
+:root{--bg:#f1f3f0;--paper:#fff;--ink:#252b27;--muted:#69736c;--line:#e1e7e2;--green:#526b5c;--soft:#f5f7f5}
+*{box-sizing:border-box}body{margin:0;padding:28px 14px;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif}
+.page{max-width:850px;margin:auto;background:var(--paper);padding:clamp(24px,5vw,55px);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 42px #23302712}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:8px 0 15px}
+h1{font-size:36px;font-weight:normal;margin:0 0 10px} .intro{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 24px}
+.note{background:var(--soft);border-left:3px solid var(--green);padding:12px 15px;margin-bottom:27px;color:#59645c;font-size:14px;line-height:1.5}
+section{margin-top:29px}h2{font-size:19px;font-weight:normal;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h2 span{font:11px Arial,sans-serif;color:var(--green);letter-spacing:.1em;margin-right:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.wide{grid-column:1/-1}
+label{display:block;font-size:15px;margin:12px 0 6px;color:#414b44}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce3dd;border-radius:5px;background:#fff;color:var(--ink);font:15px "Times New Roman",Times,serif}
+input:focus,select:focus,textarea:focus{outline:2px solid #dce8df;border-color:var(--green)}textarea{min-height:105px;resize:vertical;line-height:1.5}
+.hint{font-size:13px;color:var(--muted);line-height:1.45}.checkrow{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:13px;background:var(--soft);border:1px solid var(--line);border-radius:5px}
+.checkrow input{width:auto;margin-top:4px}.checkrow label{margin:0;font-size:14px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}button{border:0;border-radius:5px;padding:12px 16px;font:14px Arial,sans-serif;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#eef2ee;color:#354139;border:1px solid var(--line)}
+.hint[role="status"]{margin-top:14px;min-height:1.4em;color:var(--green);line-height:1.5}.actions button:disabled{opacity:.65;cursor:wait}
+.foot{text-align:center;margin-top:28px;color:#879188;font:10px Arial,sans-serif;letter-spacing:.13em}
+@media(max-width:580px){body{padding:12px 8px}.page{padding:23px 17px}h1{font-size:30px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.actions{flex-direction:column}button{width:100%}}
+@media print{body{padding:0;background:#fff}.page{border:0;box-shadow:none;max-width:none}.actions,.note{display:none}}
+</style></head>
+<body><main class="page">
+<div class="eyebrow">Fiche de renseignements</div>
+<h1>Histoire &amp; famille</h1>
+<p class="intro">Quelques informations pour mieux connaître les membres de la famille et préserver les souvenirs de chacun. Merci de remplir les rubriques que vous connaissez ; les champs facultatifs peuvent rester vides.</p>
+<div class="note">Les informations recueillies sont destinées à un projet de mémoire familiale. Elles ne doivent être partagées ou publiées qu'avec l'accord des personnes concernées.</div>
+<form id="familyForm">
+<section><h2><span>01</span> Identité</h2><div class="grid">
+<div><label for="nom">Nom</label><input id="nom" name="Nom" required></div><div><label for="postnom">Post-nom</label><input id="postnom" name="Post-nom"></div>
+<div><label for="prenom">Prénom</label><input id="prenom" name="Prénom" required></div><div><label for="dateNaissance">Date de naissance</label><input id="dateNaissance" name="Date de naissance" type="date"></div>
+<div class="wide"><label for="lieuNaissance">Lieu de naissance</label><input id="lieuNaissance" name="Lieu de naissance" placeholder="Ville, commune ou territoire"></div>
+<div><label for="sexe">Sexe (facultatif)</label><select id="sexe" name="Sexe"><option value="">Choisir…</option><option>Féminin</option><option>Masculin</option><option>Préfère ne pas préciser</option></select></div>
+<div><label for="residence">Lieu de résidence actuel (facultatif)</label><input id="residence" name="Lieu de résidence actuel"></div>
+</div></section>
+<section><h2><span>02</span> Origines</h2><div class="grid">
+<div><label for="province">Province d'origine</label><input id="province" name="Province d'origine"></div><div><label for="territoire">Territoire</label><input id="territoire" name="Territoire"></div>
+<div><label for="secteur">Secteur</label><input id="secteur" name="Secteur"></div><div><label for="chefferie">Chefferie (si applicable)</label><input id="chefferie" name="Chefferie"></div>
+<div class="wide"><label for="village">Village</label><input id="village" name="Village"></div>
+</div></section>
+<section><h2><span>03</span> Parents &amp; filiation</h2><div class="grid">
+<div><label for="pere">Nom complet du père</label><input id="pere" name="Nom complet du père"></div><div><label for="mere">Nom complet de la mère</label><input id="mere" name="Nom complet de la mère"></div>
+<div><label for="originePere">Province d'origine du père (si connue)</label><input id="originePere" name="Province d'origine du père"></div><div><label for="origineMere">Province d'origine de la mère (si connue)</label><input id="origineMere" name="Province d'origine de la mère"></div>
+<div><label for="grandsParents">Noms des grands-parents (si connus)</label><textarea id="grandsParents" name="Noms des grands-parents" placeholder="Paternels et/ou maternels"></textarea></div>
+<div><label for="lien">Lien de parenté avec la personne qui vous a transmis cette fiche</label><input id="lien" name="Lien de parenté" placeholder="Ex. : tante, cousin, sœur…"></div>
+</div></section>
+<section><h2><span>04</span> Place dans la famille</h2><div class="grid">
+<div><label for="rang">Votre rang parmi les enfants</label><input id="rang" name="Rang dans la fratrie" placeholder="Ex. : 3e enfant"></div>
+<div><label for="totalFratrie">Nombre total d'enfants dans la fratrie</label><input id="totalFratrie" name="Nombre d'enfants dans la fratrie" type="number" min="0"></div>
+<div><label for="branche">Branche familiale</label><select id="branche" name="Branche familiale"><option value="">Choisir…</option><option>Paternelle</option><option>Maternelle</option><option>Les deux / autre</option></select></div>
+<div><label for="enfants">Noms des enfants (si applicable)</label><textarea id="enfants" name="Noms des enfants"></textarea></div>
+</div></section>
+<section><h2><span>05</span> Situation personnelle</h2><div class="grid">
+<div><label for="profession">Profession / activité</label><input id="profession" name="Profession ou activité"></div>
+<div><label for="etatCivil">État civil</label><select id="etatCivil" name="État civil"><option value="">Choisir…</option><option>Célibataire</option><option>Marié(e)</option><option>Divorcé(e)</option><option>Veuf / veuve</option><option>Autre / préfère ne pas préciser</option></select></div>
+<div class="wide"><label for="conjoint">Nom du conjoint (si applicable)</label><input id="conjoint" name="Nom du conjoint"></div>
+</div></section>
+<section><h2><span>06</span> Souvenirs &amp; biographie</h2>
+<label for="bio">Quelques mots sur votre parcours et votre histoire</label><textarea id="bio" name="Biographie" placeholder="Vous pouvez raconter votre parcours, quelques souvenirs, les événements importants de votre vie ou ce que vous aimeriez transmettre aux générations suivantes."></textarea>
+<label for="langues">Langue(s) parlée(s) (facultatif)</label><input id="langues" name="Langues parlées" placeholder="Ex. : lingala, kikongo, français…">
+</section>
+<section><h2><span>07</span> Pour les membres décédés</h2><p class="hint">À remplir uniquement si cette fiche concerne une personne décédée.</p><div class="grid">
+<div><label for="dateDeces">Date de décès</label><input id="dateDeces" name="Date de décès" type="date"></div><div><label for="lieuDeces">Lieu de décès</label><input id="lieuDeces" name="Lieu de décès"></div>
+</div></section>
+<div class="checkrow"><input id="accord" type="checkbox" required><label for="accord">Je confirme que je remplis cette fiche volontairement et que les informations fournies peuvent être utilisées pour le projet de mémoire familiale décrit ci-dessus.</label></div>
+<div class="actions"><button class="primary" type="button" id="sendAdult">Envoyer la fiche</button><button class="secondary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary" type="reset">Effacer la fiche</button></div>
+<p id="adultStatus" class="hint" role="status" aria-live="polite">Après configuration, les réponses seront envoyées dans la base de données du projet.</p></form><div class="foot">DOCUMENT PERSONNEL · MÉMOIRE FAMILIALE</div>
+</main>
+
+<script>
+/* CONFIGURATION : remplace ces deux valeurs par celles de TON projet Supabase. */
+const SUPABASE_URL = "COLLE_ICI_URL_SUPABASE";
+const SUPABASE_ANON_KEY = "COLLE_ICI_CLE_ANON_OU_PUBLISHABLE";
+
+async function envoyerFiche(form, typeFormulaire, consentementId, boutonId, statusId, extraRequired = []) {
+  const consent = document.getElementById(consentementId);
+  const status = document.getElementById(statusId);
+  const button = document.getElementById(boutonId);
+
+  if (!form.reportValidity()) return;
+  if (!consent.checked) {
+    status.textContent = "L'accord requis doit être confirmé avant l'envoi.";
+    consent.focus();
+    return;
+  }
+  for (const id of extraRequired) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.setAttribute("required", "required");
+      el.reportValidity();
+      status.textContent = "Merci de compléter les informations du parent ou tuteur.";
+      el.focus();
+      return;
+    }
+  }
+  if (SUPABASE_URL.startsWith("COLLE_") || SUPABASE_ANON_KEY.startsWith("COLLE_")) {
+    status.textContent = "Connexion non configurée : la fiche n'a pas été envoyée.";
+    return;
+  }
+
+  const data = {};
+  form.querySelectorAll("input:not([type=checkbox]), select, textarea").forEach(el => {
+    data[el.name || el.id] = el.value.trim();
+  });
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours…";
+  status.textContent = "Envoi de la fiche…";
+  try {
+    const response = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/family_submissions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ form_type: typeFormulaire, data, consent_given: true })
+    });
+    if (!response.ok) throw new Error("Erreur serveur " + response.status + " : " + await response.text());
+    status.textContent = "Merci ! La fiche a bien été envoyée et enregistrée.";
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Échec de l'envoi. Vérifie la connexion et la configuration, puis réessaie.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Envoyer la fiche";
+  }
+}
+</script>
+<script>document.getElementById("sendAdult").addEventListener("click", () => envoyerFiche(document.getElementById("familyForm"), "adulte", "accord", "sendAdult", "adultStatus"));</script>
+</body></html>
